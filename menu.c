@@ -18,3 +18,27 @@ void tampilkanTampilanAwal(int stokAir, int stokKopi, int stokSusu,
   }
   printf("----------------------------------------------------\n");
 }
+
+int prosesMenuPemesanan(char namaPesanan[], int *butuhAir, int *butuhKopi,
+                        int *butuhSusu, int *hargaPesanan, int *isCustomBlend) {
+  char namaMenu[3][20] = {"Espresso", "Americano", "Cafe Latte"};
+  int resep[3][3] = {{50, 15, 0}, {150, 15, 0}, {100, 15, 150}};
+
+  int hargaDasar[3] = {15000, 18000, 22000};
+
+  int pilihanMenu;
+  int pilihanUkuran;
+
+  printf(" [DAFTAR MENU KOPI]\n");
+  for (int i = 0; i < 3; i++) {
+    printf("  [%d] %-12s - Rp %d\n", i + 1, namaMenu[i], hargaDasar[i]);
+  }
+  printf("  [4] Create Your Own Blend (Menu Kustom)\n");
+  printf("  [5] Menu Admin (Isi Ulang / Cuci / Laporan)\n");
+  printf("  [0] Matikan Mesin\n");
+  printf("----------------------------------------------------\n");
+  printf(" Masukkan pilihan Anda [0-5]: ");
+  scanf("%d", &pilihanMenu);
+
+  return 0;
+}
