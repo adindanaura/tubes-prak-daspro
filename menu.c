@@ -40,5 +40,26 @@ int prosesMenuPemesanan(char namaPesanan[], int *butuhAir, int *butuhKopi,
   printf(" Masukkan pilihan Anda [0-5]: ");
   scanf("%d", &pilihanMenu);
 
-  return 0;
+  if (pilihanMenu == 0) {
+    return 0;
+  } else if (pilihanMenu == 5) {
+    return 2;
+  } else if (pilihanMenu < 1 || pilihanMenu > 5) {
+    printf("\n [!] Pilihan menu tidak valid! Masukkan angka 0 sampai 5.\n");
+    return -1;
+  }
+
+  *kodeMenu = pilihanMenu;
+
+  if (pilihanMenu == 4) {
+    *kodeUkuran = 0;
+    *isCustomBlend = 1;
+    *butuhAir = 0;
+    *butuhKopi = 0;
+    *butuhSusu = 0;
+    *hargaPesanan = 25000;
+    return 1;
+  }
+
+  return 1;
 }
