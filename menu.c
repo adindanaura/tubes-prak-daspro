@@ -61,5 +61,33 @@ int prosesMenuPemesanan(char namaPesanan[], int *butuhAir, int *butuhKopi,
     return 1;
   }
 
+  int indeks = pilihanMenu - 1;
+  (*pesanan).kodeMenu = pilihanMenu;
+
+  printf("\n [PILIH UKURAN GELAS]\n");
+  printf("  [1] Regular (Takaran Standar)\n");
+  printf("  [2] Large   (Takaran 1.5x | +Rp 5.000)\n");
+  printf(" Pilih ukuran [1-2]: ");
+  scanf("%d", &pilihanUkuran);
+
+  if (pilihanUkuran < 1 || pilihanUkuran > 2) {
+    printf("\n %s[!] Pilihan ukuran tidak valid! Pesanan dibatalkan.%s\n",
+           MERAH, RESET);
+    return -1;
+  }
+
+  (*pesanan).butuhAir = daftarMenu[indeks].butuhAir;
+  (*pesanan).butuhKopi = daftarMenu[indeks].butuhKopi;
+  (*pesanan).butuhSusu = daftarMenu[indeks].butuhSusu;
+  (*pesanan).harga = daftarMenu[indeks].hargaDasar;
+  (*pesanan).valid = 1;
+
+  if (pilihanUkuran == 2) {
+    (*pesanan).butuhAir = (int)((*pesanan).butuhAir * 1.5);
+    (*pesanan).butuhKopi = (int)((*pesanan).butuhKopi * 1.5);
+    (*pesanan).butuhSusu = (int)((*pesanan).butuhSusu * 1.5);
+    (*pesanan).harga += 5000;
+  }
+
   return 1;
 }
