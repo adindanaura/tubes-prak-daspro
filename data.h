@@ -37,3 +37,28 @@ struct MenuKopi daftarMenu[6] = {{"Americano", 150, 15, 0, 18000},
                                  {"Caramel Macchiato", 100, 15, 150, 25000},
                                  {"Dirty Matcha", 80, 15, 150, 26000},
                                  {"Custom Blend", 0, 0, 0, 25000}};
+
+int bacaInt() {
+  int angka;
+
+  while (scanf("%d", &angka) != 1) {
+    while (getchar() != '\n') {}
+    printf(" [!] Input harus berupa angka! Coba lagi: ");
+  }
+  while (getchar() != '\n') {}
+  return angka;
+}
+
+int bacaRentang(char pertanyaan[], int minimal, int maksimal) {
+  int angka;
+
+  printf("%s", pertanyaan);
+  angka = bacaInt();
+
+  while (angka < minimal || angka > maksimal) {
+    printf(" [!] Harus antara %d sampai %d! Coba lagi: ", minimal, maksimal);
+    angka = bacaInt();
+  }
+
+  return angka;
+}
