@@ -54,10 +54,47 @@ void perawatanMesin(struct MesinKopi *mesin) {
   printf("----------------------------------------------------\n");
   pilih = bacaRentang(" >> Pilih aksi [0-1]: ", 0, 1);
 
-    if (pilih == 1) {
-        (*mesin).tingkatKotor = 0;
-        printf("\n [OK] Mesin berhasil dibersihkan dan siap digunakan!\n");
-    } else if (pilih != 0) {
-        printf("\n [!] Pilihan tidak valid!\n");
-    }
+  if (pilih == 1) {
+    (*mesin).tingkatKotor = 0;
+    printf("\n [OK] Mesin berhasil dibersihkan dan siap digunakan!\n");
+  }
+}
+
+// Menyimpan kebersihan mesin dan riwayat penjualan ke file laporan.txt
+void simpanLaporan(struct MesinKopi mesin) {
+  FILE *file = fopen("laporan.txt", "w");
+
+  if (file == NULL) {
+    printf("\n [!] Gagal menyimpan laporan ke file!\n");
+    return;
+  }
+
+  fprintf(file, "%d %d\n", mesin.tingkatKotor, mesin.jumlahTransaksi);
+
+  for (int i = 0; i < mesin.jumlahTransaksi; i++) {
+    fprintf(file, "%d %d\n", mesin.riwayatMenu[i], mesin.arrayPendapatan[i]);
+  }
+
+  fclose(file);
+}
+
+// Membaca laporan.txt (kalau filenya belum ada, pakai data awal)
+void muatLaporan(struct MesinKopi *mesin) {
+  FILE *file = fopen("laporan.txt", "r");
+
+  if (file == NULL) {
+    return;
+  }
+
+  fscanf(file, "%d %d", &(*mesin).tingkatKotor, &(*mesin).jumlahTransaksi);
+
+  if ((*mesin).jumlahTransaksi > 100) {
+    (*mesin).jumlahTransaksi = 100;
+  }
+
+  for (int i = 0; i < (*mesin).jumlahTransaksi; i++) {
+    fscanf(file, "%d %d", &(*mesin).riwayatMenu[i], &(*mesin).arrayPendapatan[i]);
+  }
+
+  fclose(file);
 }
