@@ -29,7 +29,7 @@ void laporanPenjualan(struct MesinKopi mesin) {
   printf("  Total Pendapatan : Rp %d\n", totalPendapatan);
   printf("------------ RINCIAN PENJUALAN PER MENU ------------\n");
   for (int i = 0; i < 6; i++) {
-    printf("  %s : %d gelas\n", daftarMenu[i].nama, jumlahTerjual[i]);
+    printf("  %-20s : %d gelas\n", daftarMenu[i].nama, jumlahTerjual[i]);
   }
   printf("====================================================\n");
 }
@@ -60,7 +60,6 @@ void perawatanMesin(struct MesinKopi *mesin) {
   }
 }
 
-// Menyimpan kebersihan mesin dan riwayat penjualan ke file laporan.txt
 void simpanLaporan(struct MesinKopi mesin) {
   FILE *file = fopen("laporan.txt", "w");
 
@@ -78,7 +77,6 @@ void simpanLaporan(struct MesinKopi mesin) {
   fclose(file);
 }
 
-// Membaca laporan.txt (kalau filenya belum ada, pakai data awal)
 void muatLaporan(struct MesinKopi *mesin) {
   FILE *file = fopen("laporan.txt", "r");
 
