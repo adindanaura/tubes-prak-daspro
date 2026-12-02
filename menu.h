@@ -1,19 +1,18 @@
 void tampilkanTampilanAwal(struct MesinKopi mesin) {
-  printf("\n====================================================\n");
-  printf("       COFFEE MAKER SIMULATOR - MESIN OTOMATIS      \n");
-  printf("====================================================\n");
-  printf(" [STATUS BAHAN BAKU SAAT INI]\n");
-  printf("  * Air        : %d ml\n", stokAir);
-  printf("  * Kopi       : %d gram\n", stokKopi);
-  printf("  * Susu       : %d ml\n", stokSusu);
-  printf("  * Kebersihan : %d/5 ", tingkatKotor);
+    printf("\n====================================================\n");
+    printf("       COFFEE MAKER SIMULATOR - MESIN OTOMATIS      \n");
+    printf("====================================================\n");
+    printf("------------- STATUS BAHAN BAKU & MESIN ------------\n");
+    printf("  Air        : %d ml\n", mesin.stokAir);
+    printf("  Kopi       : %d gram\n", mesin.stokKopi);
+    printf("  Susu       : %d ml\n", mesin.stokSusu);
+    printf("  Gula       : %d ml\n", mesin.stokGula);
 
-  if (tingkatKotor >= 5) {
-    printf("(LOCKDOWN - PERLU DICUCI!)\n");
-  } else {
-    printf("(SIAP OPERASI)\n");
-  }
-  printf("----------------------------------------------------\n");
+    if (mesin.tingkatKotor >= 5) {
+        printf("  Kebersihan : %d/5 [LOCKDOWN - PERLU DICUCI!]\n", mesin.tingkatKotor);
+    } else {
+        printf("  Kebersihan : %d/5 [SIAP OPERASI]\n", mesin.tingkatKotor);
+    }
 }
 
 void prosesMenuPemesanan(struct Pesanan *pesanan, int pilihanUtama) {
