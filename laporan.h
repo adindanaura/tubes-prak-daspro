@@ -1,59 +1,58 @@
 void catatPenjualan(struct MesinKopi *mesin, struct Pesanan pesanan, int totalBayar) {
-    if ((*mesin).jumlahTransaksi >= 100) {
-        printf("\n [!] Kapasitas riwayat transaksi penuh!\n");
-        return;
-    }
+  int idx = (*mesin).jumlahTransaksi;
 
-    int idx = (*mesin).jumlahTransaksi;
-    (*mesin).riwayatMenu[idx] = pesanan.kodeMenu;
-    (*mesin).arrayPendapatan[idx] = totalBayar;
-    (*mesin).jumlahTransaksi++;
+  if (idx >= 100) {
+    printf("\n [!] Kapasitas riwayat transaksi penuh!\n");
+    return;
+  }
 
-    printf("\n [OK] Transaksi berhasil dicatat ke laporan penjualan.\n");
+  (*mesin).riwayatMenu[idx] = pesanan.kodeMenu;
+  (*mesin).arrayPendapatan[idx] = totalBayar;
+  (*mesin).jumlahTransaksi = idx + 1;
+
+  printf("\n [OK] Transaksi berhasil dicatat ke laporan penjualan.\n");
 }
 
 void laporanPenjualan(struct MesinKopi mesin) {
-    int jumlahTerjual[6] = {0};
-    int totalPendapatan = 0;
+  int jumlahTerjual[6] = {0, 0, 0, 0, 0, 0};
+  int totalPendapatan = 0;
+  int kode;
 
-    for (int i = 0; i < mesin.jumlahTransaksi; i++) {
-        totalPendapatan += mesin.arrayPendapatan[i];
-        int kode = mesin.riwayatMenu[i];
-        if (kode >= 1 && kode <= 6) {
-            jumlahTerjual[kode - 1]++;
-        }
-    }
+  for (int i = 0; i < mesin.jumlahTransaksi; i++) {
+    totalPendapatan = totalPendapatan + mesin.arrayPendapatan[i];
+    kode = mesin.riwayatMenu[i];
+    jumlahTerjual[kode - 1]++;
+  }
 
-    printf("\n================ LAPORAN PENJUALAN =================\n");
-    printf("  Jumlah Transaksi : %d\n", mesin.jumlahTransaksi);
-    printf("  Total Pendapatan : Rp %d\n", totalPendapatan);
-    printf("------------ RINCIAN PENJUALAN PER MENU ------------\n");
-    for (int i = 0; i < 6; i++) {
-        printf("  %-20s : %d gelas\n", daftarMenu[i].nama, jumlahTerjual[i]);
-    }
-    printf("====================================================\n");
+  printf("\n================ LAPORAN PENJUALAN =================\n");
+  printf("  Jumlah Transaksi : %d\n", mesin.jumlahTransaksi);
+  printf("  Total Pendapatan : Rp %d\n", totalPendapatan);
+  printf("------------ RINCIAN PENJUALAN PER MENU ------------\n");
+  for (int i = 0; i < 6; i++) {
+    printf("  %s : %d gelas\n", daftarMenu[i].nama, jumlahTerjual[i]);
+  }
+  printf("====================================================\n");
 }
 
 void tampilkanStatusMesin(struct MesinKopi mesin) {
-    printf("\n------------- STATUS KEBERSIHAN MESIN --------------\n");
-    if (mesin.tingkatKotor >= 5) {
-        printf("  Tingkat Kotor : %d/5 [PERLU DIBERSIHKAN!]\n", mesin.tingkatKotor);
-    } else {
-        printf("  Tingkat Kotor : %d/5 [SIAP DIGUNAKAN]\n", mesin.tingkatKotor);
-    }
-    printf("----------------------------------------------------\n");
+  printf("\n------------- STATUS KEBERSIHAN MESIN --------------\n");
+  if (mesin.tingkatKotor >= 5) {
+    printf("  Tingkat Kotor : %d/5 [PERLU DIBERSIHKAN!]\n", mesin.tingkatKotor);
+  } else {
+    printf("  Tingkat Kotor : %d/5 [SIAP DIGUNAKAN]\n", mesin.tingkatKotor);
+  }
+  printf("----------------------------------------------------\n");
 }
 
 void perawatanMesin(struct MesinKopi *mesin) {
-    int pilih;
+  int pilih;
 
-    tampilkanStatusMesin(*mesin);
+  tampilkanStatusMesin(*mesin);
 
-    printf("  [1] Bersihkan Mesin Sekarang\n");
-    printf("  [0] Kembali ke Menu Admin\n");
-    printf("----------------------------------------------------\n");
-    printf(" >> Pilih aksi [0-1]: ");
-    scanf("%d", &pilih);
+  printf("  [1] Bersihkan Mesin Sekarang\n");
+  printf("  [0] Kembali ke Menu Admin\n");
+  printf("----------------------------------------------------\n");
+  pilih = bacaRentang(" >> Pilih aksi [0-1]: ", 0, 1);
 
     if (pilih == 1) {
         (*mesin).tingkatKotor = 0;
