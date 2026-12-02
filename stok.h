@@ -1,4 +1,4 @@
-(stok.h)
+
 void tampilStok(struct MesinKopi mesin) {
     printf("\n-------------- DAFTAR STOK BAHAN BAKU --------------\n");
     printf("  [1] Air  : %d ml \t(Min: 1000 ml) -> %s\n", mesin.stokAir,  mesin.stokAir  < 1000 ? "MENIPIS" : "AMAN");
