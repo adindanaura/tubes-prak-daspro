@@ -50,77 +50,78 @@ void menuAdmin(struct MesinKopi *mesin) {
       break;
     }
   }
+}
 
-  int main() {
-    struct MesinKopi mesin;
-    struct Pesanan pesanan;
-    int pilihanUtama = 1;
-    int pesananJadi, totalBayar;
+int main() {
+  struct MesinKopi mesin;
+  struct Pesanan pesanan;
+  int pilihanUtama = 1;
+  int pesananJadi, totalBayar;
 
-    mesin.stokAir = 5000;
-    mesin.stokKopi = 500;
-    mesin.stokSusu = 800;
-    mesin.stokGula = 500;
-    mesin.tingkatKotor = 0;
-    mesin.jumlahTransaksi = 0;
+  mesin.stokAir = 5000;
+  mesin.stokKopi = 500;
+  mesin.stokSusu = 800;
+  mesin.stokGula = 500;
+  mesin.tingkatKotor = 0;
+  mesin.jumlahTransaksi = 0;
 
-    muatStok(&mesin);
-    muatLaporan(&mesin);
-    muatMember();
+  muatStok(&mesin);
+  muatLaporan(&mesin);
+  muatMember();
 
-    while (pilihanUtama != 0) {
-      tampilkanTampilanAwal(mesin);
+  while (pilihanUtama != 0) {
+    tampilkanTampilanAwal(mesin);
 
-      printf("-------------------- MENU UTAMA --------------------\n");
-      printf("  [1] Pilih Menu Kopi\n");
-      printf("  [2] Create Your Own Blend (Menu Kustom)\n");
-      printf("  [3] Menu Admin (Stok / Cuci / Laporan)\n");
-      printf("  [0] Matikan Mesin\n");
-      printf("----------------------------------------------------\n");
-      pilihanUtama = bacaRentang(" >> Masukkan pilihan Anda [0-3]: ", 0, 3);
+    printf("-------------------- MENU UTAMA --------------------\n");
+    printf("  [1] Pilih Menu Kopi\n");
+    printf("  [2] Create Your Own Blend (Menu Kustom)\n");
+    printf("  [3] Menu Admin (Stok / Cuci / Laporan)\n");
+    printf("  [0] Matikan Mesin\n");
+    printf("----------------------------------------------------\n");
+    pilihanUtama = bacaRentang(" >> Masukkan pilihan Anda [0-3]: ", 0, 3);
 
-      if (pilihanUtama == 0) {
-        printf("\n====================================================\n");
-        printf("    MESIN DIMATIKAN. TERIMA KASIH & SAMPAI JUMPA \n");
-        printf("====================================================\n\n");
-      } else if (pilihanUtama == 3) {
-        menuAdmin(&mesin);
-      } else if (mesin.tingkatKotor >= 5) {
-        printf("\n [!] LOCKDOWN: Mesin terlalu kotor (5/5)! Masuk ke Menu "
-               "Admin [3] untuk mencuci.\n");
-      } else {
-        pesananJadi = prosesMenuPemesanan(&pesanan, pilihanUtama);
+    if (pilihanUtama == 0) {
+      printf("\n====================================================\n");
+      printf("    MESIN DIMATIKAN. TERIMA KASIH & SAMPAI JUMPA \n");
+      printf("====================================================\n\n");
+    } else if (pilihanUtama == 3) {
+      menuAdmin(&mesin);
+    } else if (mesin.tingkatKotor >= 5) {
+      printf("\n [!] LOCKDOWN: Mesin terlalu kotor (5/5)! Masuk ke Menu "
+             "Admin [3] untuk mencuci.\n");
+    } else {
+      pesananJadi = prosesMenuPemesanan(&pesanan, pilihanUtama);
 
-        if (pesananJadi == 1) {
-          if (pilihanUtama == 2) {
-            buatCustomBlend(&pesanan);
-          } else {
-            inputLevelGula(&pesanan);
-          }
+      if (pesananJadi == 1) {
+        if (pilihanUtama == 2) {
+          buatCustomBlend(&pesanan);
+        } else {
+          inputLevelGula(&pesanan);
+        }
 
-          if (stokCukup(mesin, pesanan) == 0) {
-            printf("\n [!] GAGAL: Stok bahan di gudang tidak mencukupi untuk "
-                   "pesanan ini!\n");
-          } else {
-            totalBayar = prosesPembayaran(pesanan);
+        if (stokCukup(mesin, pesanan) == 0) {
+          printf("\n [!] GAGAL: Stok bahan di gudang tidak mencukupi untuk "
+                 "pesanan ini!\n");
+        } else {
+          totalBayar = prosesPembayaran(pesanan);
 
-            mesin.stokAir = mesin.stokAir - pesanan.butuhAir;
-            mesin.stokKopi = mesin.stokKopi - pesanan.butuhKopi;
-            mesin.stokSusu = mesin.stokSusu - pesanan.butuhSusu;
-            mesin.stokGula = mesin.stokGula - pesanan.butuhGula;
+          mesin.stokAir = mesin.stokAir - pesanan.butuhAir;
+          mesin.stokKopi = mesin.stokKopi - pesanan.butuhKopi;
+          mesin.stokSusu = mesin.stokSusu - pesanan.butuhSusu;
+          mesin.stokGula = mesin.stokGula - pesanan.butuhGula;
 
-            prosesSeduh(pesanan);
-            catatPenjualan(&mesin, pesanan, totalBayar);
+          prosesSeduh(pesanan);
+          catatPenjualan(&mesin, pesanan, totalBayar);
 
-            mesin.tingkatKotor = mesin.tingkatKotor + 1;
+          mesin.tingkatKotor = mesin.tingkatKotor + 1;
 
-            simpanStok(mesin);
-            simpanLaporan(mesin);
-            simpanMember();
-          }
+          simpanStok(mesin);
+          simpanLaporan(mesin);
+          simpanMember();
         }
       }
     }
-
-    return 0;
   }
+
+  return 0;
+}
