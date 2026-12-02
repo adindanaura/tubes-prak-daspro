@@ -32,16 +32,18 @@ int prosesMenuPemesanan(struct Pesanan *pesanan, int pilihanUtama) {
   printf("----------------------------------------------------\n");
   pilihanMenu = bacaRentang(" >> Pilih kopi [0-5]: ", 0, 5);
 
-  if (pilihanMenu == 0) {
+ if (pilihanMenu == 0) {
     return 0;
   }
-   printf("\n---------------- PILIH UKURAN GELAS ----------------\n");
+
+  printf("\n---------------- PILIH UKURAN GELAS ----------------\n");
   printf("  [1] Regular (Takaran Standar)\n");
   printf("  [2] Large   (Takaran 1.5x | +Rp 5000)\n");
   printf("----------------------------------------------------\n");
   pilihanUkuran = bacaRentang(" >> Pilih ukuran [1-2]: ", 1, 2);
 
-indeks = pilihanMenu - 1;
+
+   indeks = pilihanMenu - 1;
   (*pesanan).kodeMenu = pilihanMenu;
   (*pesanan).butuhAir = daftarMenu[indeks].butuhAir;
   (*pesanan).butuhKopi = daftarMenu[indeks].butuhKopi;
@@ -54,5 +56,6 @@ indeks = pilihanMenu - 1;
     (*pesanan).butuhSusu = (*pesanan).butuhSusu * 3 / 2;
     (*pesanan).harga = (*pesanan).harga + 5000;
   }
+
   return 1;
 }
