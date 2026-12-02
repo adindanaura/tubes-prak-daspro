@@ -15,62 +15,44 @@ void tampilkanTampilanAwal(struct MesinKopi mesin) {
     }
 }
 
-void prosesMenuPemesanan(struct Pesanan *pesanan, int pilihanUtama) {
-  int pilihanMenu, pilihanUkuran;
+int prosesMenuPemesanan(struct Pesanan *pesanan, int pilihanUtama) {
+  int pilihanMenu, pilihanUkuran, indeks;
 
-  (*pesanan).valid = 0;
-  (*pesanan).isCustomBlend = 0;
-
-  if (pilihanUtama == 2) {
+   if (pilihanUtama == 2) {
     (*pesanan).kodeMenu = 6;
-    (*pesanan).isCustomBlend = 1;
     (*pesanan).harga = daftarMenu[5].hargaDasar;
-    (*pesanan).valid = 1;
-    return;
+    return 1;
   }
 
   printf("\n---------------- DAFTAR MENU KOPI ------------------\n");
   for (int i = 0; i < 5; i++) {
-    printf("  [%d] %s - Rp %d\n", i + 1, daftarMenu[i].nama,
-           daftarMenu[i].hargaDasar);
+    printf("  [%d] %s - Rp %d\n", i + 1, daftarMenu[i].nama, daftarMenu[i].hargaDasar);
   }
   printf("  [0] Batal / Kembali ke Menu Utama\n");
   printf("----------------------------------------------------\n");
-  printf(" >> Pilih kopi [0-5]: ");
-  scanf("%d", &pilihanMenu);
+  pilihanMenu = bacaRentang(" >> Pilih kopi [0-5]: ", 0, 5);
 
   if (pilihanMenu == 0) {
-    return;
-  } else if (pilihanMenu < 1 || pilihanMenu > 5) {
-    printf("\n [!] Pilihan kopi tidak valid! Masukkan angka 0-5.\n");
-    return;
+    return 0;
   }
-
-  int indeks = pilihanMenu - 1;
-  (*pesanan).kodeMenu = pilihanMenu;
-
-  printf("\n---------------- PILIH UKURAN GELAS ----------------\n");
+   printf("\n---------------- PILIH UKURAN GELAS ----------------\n");
   printf("  [1] Regular (Takaran Standar)\n");
   printf("  [2] Large   (Takaran 1.5x | +Rp 5000)\n");
   printf("----------------------------------------------------\n");
-  printf(" >> Pilih ukuran [1-2]: ");
-  scanf("%d", &pilihanUkuran);
+  pilihanUkuran = bacaRentang(" >> Pilih ukuran [1-2]: ", 1, 2);
 
-  if (pilihanUkuran < 1 || pilihanUkuran > 2) {
-    printf("\n [!] Pilihan ukuran tidak valid! Pesanan dibatalkan.\n");
-    return;
-  }
-
+indeks = pilihanMenu - 1;
+  (*pesanan).kodeMenu = pilihanMenu;
   (*pesanan).butuhAir = daftarMenu[indeks].butuhAir;
   (*pesanan).butuhKopi = daftarMenu[indeks].butuhKopi;
   (*pesanan).butuhSusu = daftarMenu[indeks].butuhSusu;
   (*pesanan).harga = daftarMenu[indeks].hargaDasar;
-  (*pesanan).valid = 1;
 
   if (pilihanUkuran == 2) {
-    (*pesanan).butuhAir = (int)((*pesanan).butuhAir * 1.5);
-    (*pesanan).butuhKopi = (int)((*pesanan).butuhKopi * 1.5);
-    (*pesanan).butuhSusu = (int)((*pesanan).butuhSusu * 1.5);
-    (*pesanan).harga += 5000;
+    (*pesanan).butuhAir = (*pesanan).butuhAir * 3 / 2;
+    (*pesanan).butuhKopi = (*pesanan).butuhKopi * 3 / 2;
+    (*pesanan).butuhSusu = (*pesanan).butuhSusu * 3 / 2;
+    (*pesanan).harga = (*pesanan).harga + 5000;
   }
+  return 1;
 }
