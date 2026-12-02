@@ -46,7 +46,6 @@ int prosesPembayaran(struct Pesanan pesanan) {
     } while (uang < totalBayar);
 
     kembalian = uang - totalBayar;
-
     printf("\n================= STRUK PEMBAYARAN =================\n");
     printf("  Menu        : %s\n", daftarMenu[indeks].nama);
     printf("  Total Harga : Rp %d\n", pesanan.harga);
