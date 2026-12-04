@@ -134,6 +134,10 @@ int prosesPembayaran(struct Pesanan pesanan) {
   printf("        Terima kasih telah memesan kopi kami!       \n");
   printf("====================================================\n");
 
+    if (indeksMember >= 0) {
+    daftarMember[indeksMember].jumlahBeli = daftarMember[indeksMember].jumlahBeli + 1;
+  }
+
   return totalBayar;
 }
 
