@@ -26,7 +26,7 @@ int prosesMenuPemesanan(struct Pesanan *pesanan, int pilihanUtama) {
 
   printf("\n---------------- DAFTAR MENU KOPI ------------------\n");
   for (int i = 0; i < 5; i++) {
-    printf("  [%d] %s - Rp %d\n", i + 1, daftarMenu[i].nama, daftarMenu[i].hargaDasar);
+    printf("  [%d] %-30s - Rp %d\n", i + 1, daftarMenu[i].nama, daftarMenu[i].hargaDasar);
   }
   printf("  [0] Batal / Kembali ke Menu Utama\n");
   printf("----------------------------------------------------\n");
